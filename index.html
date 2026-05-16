@@ -1,0 +1,833 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'PingFang SC'}
+    span.s1 {font: 12.0px 'PingFang SC'}
+    span.s2 {font: 12.0px 'Apple Color Emoji'}
+    span.s3 {font: 12.0px Helvetica}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-CN"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;<span class="s1">颁奖典礼电子签到系统</span>&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: system-ui, 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f0f2f5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 1300px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 8px 20px rgba(0,0,0,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 24px 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header h1 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #1e3c72, #2a5298);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: -0.3px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header p {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4b5563;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sign-area {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.input-group {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: flex-end;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.input-field {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 3;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-width: 200px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.input-field label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.input-field input {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 14px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1.5px solid #cbd5e1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 48px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.input-field input:focus {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #2a5298;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 0 3px rgba(42,82,152,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1e3c72;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 48px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 1px 2px rgba(0,0,0,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #2a5298;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1e3c72;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-outline {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1.5px solid #cbd5e1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-outline:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f1f5f9;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #94a3b8;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-sm {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 6px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-danger {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #b91c1c;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-danger:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #991b1b;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stats {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #eef2ff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 48px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tabs {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 2px solid #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #64748b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-btn.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #2a5298;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-btn.active::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bottom: -2px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #2a5298;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-pane {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-pane.active-pane {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.table-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-x: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>table {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-collapse: collapse;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>th, td {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 14px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid #eef2ff;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>th {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.badge {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #dcfce7;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #15803d;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 4px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.badge-warning {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #ffedd5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #b45309;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0; left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%; height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(0,0,0,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 1000;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 500px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 90%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 28px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 25px 40px rgba(0,0,0,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: fadeInUp 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-card h3 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.info-row {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 12px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid #eef2ff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.info-label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #334155;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.info-value {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>word-break: break-all;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-buttons {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: flex-end;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.toast {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateX(-50%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1e293b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 60px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 1100;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 12px rgba(0,0,0,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: fadeOut 2s forwards;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeInUp {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(20px);}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0);}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeOut {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { opacity: 1; transform: translateX(-50%) translateY(0);}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>70% { opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>100% { opacity: 0; transform: translateX(-50%) translateY(10px); visibility: hidden;}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.flex-between {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.search-mini {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 8px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #cbd5e1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 220px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-center { text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.mt-2 { margin-top: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.mb-2 { margin-bottom: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-success { color: #15803d; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>hr { margin: 12px 0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 640px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.card { padding: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.info-label { width: 80px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;<span class="s2">🏆</span> <span class="s1">颁奖典礼</span> · <span class="s1">荣耀签到</span>&lt;/h1&gt;</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">        </span>&lt;p&gt;</span>请输入学生姓名，核对信息后完成签到<span class="s3">&lt;/p&gt;</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card sign-area"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="input-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="input-field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;<span class="s2">👩‍🎓</span> <span class="s1">学生姓名</span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="studentNameInput" placeholder="<span class="s1">例：张雅萱</span>" autocomplete="off"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn btn-primary" id="searchBtn"&gt;<span class="s2">🔍</span> <span class="s1">核对信息并签到</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex-between" style="margin-top: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="stats" id="statsDisplay"&gt;<span class="s2">📊</span> <span class="s1">加载数据中</span>...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="font-size: 0.85rem; color: #475569;"&gt;<span class="s2">✨</span> <span class="s1">确认信息无误后点击签到</span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="tabs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="tab-btn active" data-tab="signLog"&gt;<span class="s2">📋</span> <span class="s1">签到记录</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="tab-btn" data-tab="admin"&gt;<span class="s2">⚙️</span> <span class="s1">数据管理</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="tab-pane active-pane" id="signLogPane"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3&gt;<span class="s2">✅</span> <span class="s1">已签到名单</span> &lt;span id="signedCountBadge"&gt;0&lt;/span&gt;&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn-outline btn-sm" id="refreshLogBtn"&gt;<span class="s2">🔄</span> <span class="s1">刷新</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="table-wrapper" id="signLogTable"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr&gt;&lt;th&gt;<span class="s1">学生姓名</span>&lt;/th&gt;&lt;th&gt;<span class="s1">性别</span>&lt;/th&gt;&lt;th&gt;<span class="s1">年级</span>&lt;/th&gt;&lt;th&gt;<span class="s1">签到时间</span>&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tbody id="signLogBody"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr&gt;&lt;td colspan="4" class="text-center"&gt;<span class="s1">暂无签到记录</span>&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="tab-pane" id="adminPane"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex-between" style="margin-bottom: 16px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-outline btn-sm" id="uploadExcelBtn"&gt;<span class="s2">📂</span> <span class="s1">上传</span>Excel<span class="s1">名单</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-outline btn-sm" id="exportSignBtn"&gt;<span class="s2">📎</span> <span class="s1">导出签到记录</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-outline btn-sm btn-danger" id="resetAllSignBtn"&gt;<span class="s2">⚠️</span> <span class="s1">重置全部签到</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="adminSearchInput" placeholder="<span class="s2">🔍</span> <span class="s1">搜索学生姓名</span>..." class="search-mini"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="table-wrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;table id="studentManageTable"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr&gt;&lt;th&gt;<span class="s1">姓名</span>&lt;/th&gt;&lt;th&gt;<span class="s1">性别</span>&lt;/th&gt;&lt;th&gt;<span class="s1">年级</span>&lt;/th&gt;&lt;th&gt;<span class="s1">身份证号</span>(<span class="s1">脱敏</span>)&lt;/th&gt;&lt;th&gt;<span class="s1">签到状态</span>&lt;/th&gt;&lt;th&gt;<span class="s1">操作</span>&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tbody id="studentManageBody"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr&gt;&lt;td colspan="6" class="text-center"&gt;<span class="s1">请先上传</span>Excel<span class="s1">或已有数据</span>&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-2 text-center" style="font-size:0.8rem; color:#6c757d;"&gt;</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">                </span></span><span class="s2">💡</span><span class="s3"> </span>提示：支持<span class="s3"> Excel </span>导入，必须包含列：<span class="s3">[</span>学生姓名、性别、年级、身份证号码<span class="s3">]</span>；同名学生将根据身份证辅助选择，避免错签。</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="checkModal" class="modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;<span class="s2">📝</span> <span class="s1">核对学生信息</span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="modalInfoContainer"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-buttons"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn-outline btn-sm" id="modalCancelBtn"&gt;<span class="s1">取消</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-primary btn-sm" id="modalConfirmSignBtn"&gt;<span class="s2">✅</span> <span class="s1">确认签到</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let students = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let signIns = {};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let nextId = 1;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_STUDENTS = "award_sign_students";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_SIGNS = "award_sign_records";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const studentNameInput = document.getElementById('studentNameInput');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const searchBtn = document.getElementById('searchBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const statsDisplay = document.getElementById('statsDisplay');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const signLogBody = document.getElementById('signLogBody');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const studentManageBody = document.getElementById('studentManageBody');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const signedCountBadge = document.getElementById('signedCountBadge');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const adminSearchInput = document.getElementById('adminSearchInput');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const uploadExcelBtn = document.getElementById('uploadExcelBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const exportSignBtn = document.getElementById('exportSignBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const resetAllSignBtn = document.getElementById('resetAllSignBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const refreshLogBtn = document.getElementById('refreshLogBtn');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const modal = document.getElementById('checkModal');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const modalInfoContainer = document.getElementById('modalInfoContainer');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const modalCancelBtn = document.getElementById('modalCancelBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const modalConfirmSignBtn = document.getElementById('modalConfirmSignBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let currentSelectedStudent = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showToast(msg, isError = false) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const toast = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toast.className = 'toast';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toast.style.background = isError ? '#b91c1c' : '#1e3c72';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toast.innerText = msg;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.body.appendChild(toast);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; toast.remove(), 2500);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function persistData() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem(STORAGE_STUDENTS, JSON.stringify(students));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem(STORAGE_SIGNS, JSON.stringify(signIns));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadLocalData() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const savedStudents = localStorage.getItem(STORAGE_STUDENTS);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const savedSigns = localStorage.getItem(STORAGE_SIGNS);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (savedStudents) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>students = JSON.parse(savedStudents);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!students.length) students = [];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (students.length) nextId = Math.max(...students.map(s =&gt; s.id)) + 1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>else nextId = 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch(e) { students = []; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>students = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (savedSigns) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try { signIns = JSON.parse(savedSigns); } catch(e) { signIns = {}; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>signIns = {};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (students.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>statsDisplay.innerHTML = '<span class="s2">📂</span> <span class="s1">暂无数据，请先上传</span>Excel<span class="s1">表格</span>';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>statsDisplay.innerHTML = `<span class="s2">🎯</span> <span class="s1">总人数</span>: ${students.length}<span class="Apple-converted-space">  </span>|<span class="Apple-converted-space">  </span><span class="s2">✅</span> <span class="s1">已签到</span>: ${getSignedCount()}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getSignedCount() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return Object.keys(signIns).length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderAll() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderStatsAndBadge();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderSignLog();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderManageTable();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>persistData();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderStatsAndBadge() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const total = students.length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const signed = getSignedCount();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statsDisplay.innerHTML = `<span class="s2">🎯</span> <span class="s1">总人数</span>: ${total}<span class="Apple-converted-space">  </span>|<span class="Apple-converted-space">  </span><span class="s2">✅</span> <span class="s1">已签到</span>: ${signed}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>signedCountBadge.innerText = signed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderSignLog() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!students.length) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>signLogBody.innerHTML = '&lt;tr&gt;&lt;td colspan="4" class="text-center"&gt;<span class="s1">暂无学生数据，请先上传</span>Excel&lt;/td&gt;&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const signedEntries = Object.entries(signIns).map(([sid, ts]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const student = students.find(s =&gt; s.id == sid);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return { student, timestamp: ts };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).filter(item =&gt; item.student).sort((a,b) =&gt; new Date(b.timestamp) - new Date(a.timestamp));</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (signedEntries.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>signLogBody.innerHTML = '&lt;tr&gt;&lt;td colspan="4" class="text-center"&gt;<span class="s1">暂无签到记录</span>&lt;/td&gt;&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let html = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (const entry of signedEntries) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const stu = entry.student;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const timeStr = new Date(entry.timestamp).toLocaleString('zh-CN');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>html += `&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;&lt;strong&gt;${escapeHtml(stu.name)}&lt;/strong&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${escapeHtml(stu.gender)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${escapeHtml(stu.grade)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${timeStr}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>signLogBody.innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderManageTable() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!students.length) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>studentManageBody.innerHTML = '&lt;tr&gt;&lt;td colspan="6" class="text-center"&gt;<span class="s1">暂无数据，请先上传</span> Excel <span class="s1">文件</span>&lt;/td&gt;&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const keyword = adminSearchInput.value.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let filtered = students;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (keyword) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filtered = students.filter(s =&gt; s.name.toLowerCase().includes(keyword) || s.idNumber.includes(keyword));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (filtered.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>studentManageBody.innerHTML = '&lt;tr&gt;&lt;td colspan="6" class="text-center"&gt;<span class="s1">未找到匹配学生</span>&lt;/td&gt;&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let html = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (const stu of filtered) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isSigned = !!signIns[stu.id];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const idMask = stu.idNumber ? stu.idNumber.slice(0,6) + '********' + stu.idNumber.slice(-4) : '****';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>html += `&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${escapeHtml(stu.name)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${escapeHtml(stu.gender)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${escapeHtml(stu.grade)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${escapeHtml(idMask)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${isSigned ? '&lt;span class="badge"&gt;<span class="s2">✅</span> <span class="s1">已签到</span>&lt;/span&gt;' : '&lt;span class="badge-warning"&gt;<span class="s2">⏳</span> <span class="s1">未签到</span>&lt;/span&gt;'}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${!isSigned ? `&lt;button class="btn-outline btn-sm" data-id="${stu.id}" data-action="sign"&gt;<span class="s1">签到</span>&lt;/button&gt;` : `&lt;button class="btn-outline btn-sm btn-danger" data-id="${stu.id}" data-action="cancel"&gt;<span class="s1">撤销</span>&lt;/button&gt;`}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button class="btn-outline btn-sm" data-id="${stu.id}" data-action="edit"&gt;<span class="s2">✏️</span> <span class="s1">编辑</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>studentManageBody.innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('#studentManageBody button').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.removeEventListener('click', handleManageClick);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.addEventListener('click', handleManageClick);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleManageClick(e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.stopPropagation();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const btn = e.currentTarget;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const action = btn.getAttribute('data-action');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const studentId = parseInt(btn.getAttribute('data-id'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const student = students.find(s =&gt; s.id === studentId);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!student) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (action === 'sign') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showCheckModalForStudent(student, true);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (action === 'cancel') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (confirm(`<span class="s1">确定撤销</span> ${student.name} <span class="s1">的签到记录吗？</span>`)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>delete signIns[student.id];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast(`<span class="s1">已撤销</span> ${student.name} <span class="s1">签到</span>`, false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (action === 'edit') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>editStudentInfo(student);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function editStudentInfo(student) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const newName = prompt("<span class="s1">编辑学生姓名</span>", student.name);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (newName === null) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const newGender = prompt("<span class="s1">性别</span> (<span class="s1">男</span>/<span class="s1">女</span>)", student.gender);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (newGender === null) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const newGrade = prompt("<span class="s1">年级</span>", student.grade);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (newGrade === null) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const newIdNumber = prompt("<span class="s1">身份证号码</span>", student.idNumber);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (newIdNumber === null) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>student.name = newName.trim() || student.name;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>student.gender = newGender.trim() || student.gender;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>student.grade = newGrade.trim() || student.grade;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>student.idNumber = newIdNumber.trim() || student.idNumber;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>persistData();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast("<span class="s1">学生信息已更新</span>", false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>// </span>关键修改：核对弹窗中移除性别显示</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showCheckModalForStudent(student, fromAdmin = false) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>currentSelectedStudent = student;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isSigned = !!signIns[student.id];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>modalInfoContainer.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="info-row"&gt;&lt;div class="info-label"&gt;<span class="s1">学生姓名</span>&lt;/div&gt;&lt;div class="info-value"&gt;${escapeHtml(student.name)}&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="info-row"&gt;&lt;div class="info-label"&gt;<span class="s1">年级</span>&lt;/div&gt;&lt;div class="info-value"&gt;${escapeHtml(student.grade)}&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="info-row"&gt;&lt;div class="info-label"&gt;<span class="s1">身份证号码</span>&lt;/div&gt;&lt;div class="info-value"&gt;${escapeHtml(student.idNumber)}&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;hr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="info-row"&gt;&lt;div class="info-label"&gt;<span class="s1">签到状态</span>&lt;/div&gt;&lt;div class="info-value"&gt;${isSigned ? '&lt;span class="badge"&gt;<span class="s2">⛔</span> <span class="s1">已签到，不可重复签到</span>&lt;/span&gt;' : '&lt;span class="badge" style="background:#e0f2fe;"&gt;<span class="s2">✨</span> <span class="s1">未签到，确认后即可签到</span>&lt;/span&gt;'}&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>modalConfirmSignBtn.disabled = isSigned;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (isSigned) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modalConfirmSignBtn.style.opacity = "0.5";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modalConfirmSignBtn.style.cursor = "not-allowed";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modalConfirmSignBtn.style.opacity = "1";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modalConfirmSignBtn.style.cursor = "pointer";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>modal.style.display = "flex";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function performSign(student) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (signIns[student.id]) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast(`${student.name} <span class="s1">已经签到过了，请勿重复签到</span>`, true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.style.display = "none";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>signIns[student.id] = new Date().toISOString();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast(`<span class="s2">🎉</span> ${student.name} <span class="s1">签到成功！</span>`, false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>modal.style.display = "none";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>studentNameInput.value = "";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleNameSearch() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const rawName = studentNameInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!rawName) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("<span class="s1">请输入学生姓名</span>", true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (students.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("<span class="s1">未加载学生数据，请先上传</span>Excel<span class="s1">名单</span>", true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const matched = students.filter(s =&gt; s.name === rawName);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (matched.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast(`<span class="s1">未找到学生</span>“${rawName}”<span class="s1">，请检查姓名或联系工作人员</span>`, true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (matched.length === 1) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showCheckModalForStudent(matched[0], false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let selectionHtml = `&lt;div style="margin-bottom:12px;"&gt;&lt;strong&gt;<span class="s1">找到多个同名</span>“${rawName}”<span class="s1">，请选择具体学生：</span>&lt;/strong&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>matched.forEach((stu, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const idMask = stu.idNumber ? stu.idNumber.slice(-6) : '<span class="s1">无</span>';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectionHtml += `&lt;div style="padding:8px; border-bottom:1px solid #eef2ff; cursor:pointer; background:#f9f9ff; margin:5px 0;" onclick="window.selectSpecificStudent(${stu.id})"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span><span class="s2">🧑</span> ${escapeHtml(stu.name)} | ${escapeHtml(stu.gender)} | ${escapeHtml(stu.grade)} | <span class="s1">身份证尾号</span>: ${idMask}</p>
+<p class="p1"><span class="Apple-converted-space">                                   </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modalInfoContainer.innerHTML = selectionHtml;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modalConfirmSignBtn.style.display = "none";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modalCancelBtn.innerText = "<span class="s1">关闭</span>";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.style.display = "flex";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.selectSpecificStudent = (sid) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const selected = students.find(s =&gt; s.id === sid);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (selected) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>modalConfirmSignBtn.style.display = "flex";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>modalCancelBtn.innerText = "<span class="s1">取消</span>";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showCheckModalForStudent(selected, false);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>window.selectSpecificStudent = null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const closeHandler = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modalConfirmSignBtn.style.display = "flex";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modalCancelBtn.innerText = "<span class="s1">取消</span>";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modal.style.display = "none";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modalCancelBtn.removeEventListener('click', closeHandler);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>window.selectSpecificStudent = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modalCancelBtn.removeEventListener('click', closeHandler);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modalCancelBtn.addEventListener('click', closeHandler);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleExcelUpload(file) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reader.onload = function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const data = new Uint8Array(e.target.result);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const workbook = XLSX.read(data, { type: 'array' });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const firstSheet = workbook.Sheets[workbook.SheetNames[0]];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rows = XLSX.utils.sheet_to_json(firstSheet);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!rows || rows.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast("Excel <span class="s1">无数据</span>", true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newStudents = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; rows.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const row = rows[i];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let name = row['<span class="s1">学生姓名</span>'] || row['<span class="s1">姓名</span>'] || row['name'] || row['Name'];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let gender = row['<span class="s1">性别</span>'] || row['gender'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let grade = row['<span class="s1">年级</span>'] || row['grade'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let idNumber = row['<span class="s1">身份证号码</span>'] || row['<span class="s1">身份证号</span>'] || row['idNumber'] || row['ID'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!name) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.warn(`<span class="s1">第</span>${i+2}<span class="s1">行缺少学生姓名，跳过</span>`);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>continue;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name = String(name).trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gender = String(gender || '').trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>grade = String(grade || '').trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>idNumber = String(idNumber || '').trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>newStudents.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>id: nextId++,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>name: name,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gender: gender,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>grade: grade,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>idNumber: idNumber,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (newStudents.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast("<span class="s1">有效学生数为</span>0<span class="s1">，请确保列名包含</span>: <span class="s1">学生姓名</span>/<span class="s1">姓名</span> <span class="s1">等</span>", true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>students = newStudents;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>signIns = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>persistData();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast(`<span class="s1">成功导入</span> ${students.length} <span class="s1">位学生</span>`, false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reader.readAsArrayBuffer(file);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function exportSignLog() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!students.length) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("<span class="s1">无学生数据</span>", true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const signedList = Object.entries(signIns).map(([sid, ts]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const stu = students.find(s =&gt; s.id == sid);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!stu) return null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'<span class="s1">学生姓名</span>': stu.name,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'<span class="s1">性别</span>': stu.gender,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'<span class="s1">年级</span>': stu.grade,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'<span class="s1">身份证号码</span>': stu.idNumber,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'<span class="s1">签到时间</span>': new Date(ts).toLocaleString('zh-CN')</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).filter(v =&gt; v);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (signedList.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("<span class="s1">暂无签到记录</span>", true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ws = XLSX.utils.json_to_sheet(signedList);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const wb = XLSX.utils.book_new();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>XLSX.utils.book_append_sheet(wb, ws, "<span class="s1">签到记录</span>");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>XLSX.writeFile(wb, `<span class="s1">签到记录</span>_${new Date().toISOString().slice(0,19)}.xlsx`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast("<span class="s1">导出成功</span>", false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resetAllSigns() {</p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">        </span>if (confirm("</span><span class="s2">⚠️</span><span class="s3"> </span>警告：重置所有签到记录，所有学生将变为未签到状态。确定吗？<span class="s3">")) {</span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>signIns = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("<span class="s1">所有签到记录已重置</span>", false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(str) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!str) return '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return str.replace(/[&amp;&lt;&gt;]/g, function(m) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (m === '&amp;') return '&amp;amp;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (m === '&lt;') return '&amp;lt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (m === '&gt;') return '&amp;gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return m;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return c;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function initTabs() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const btns = document.querySelectorAll('.tab-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const panes = document.querySelectorAll('.tab-pane');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btns.forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const tabId = btn.getAttribute('data-tab');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btns.forEach(b =&gt; b.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>panes.forEach(pane =&gt; pane.classList.remove('active-pane'));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (tabId === 'signLog') document.getElementById('signLogPane').classList.add('active-pane');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (tabId === 'admin') document.getElementById('adminPane').classList.add('active-pane');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function bindEvents() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>searchBtn.addEventListener('click', handleNameSearch);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>studentNameInput.addEventListener('keypress', (e) =&gt; { if(e.key === 'Enter') handleNameSearch(); });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>modalCancelBtn.addEventListener('click', () =&gt; { modal.style.display = "none"; });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>modalConfirmSignBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentSelectedStudent &amp;&amp; !signIns[currentSelectedStudent.id]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>performSign(currentSelectedStudent);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (currentSelectedStudent &amp;&amp; signIns[currentSelectedStudent.id]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast("<span class="s1">该学生已完成签到，请勿重复操作</span>", true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modal.style.display = "none";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modal.style.display = "none";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>uploadExcelBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const input = document.createElement('input');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.type = 'file';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.accept = '.xlsx, .xls, .csv';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.onchange = (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (input.files &amp;&amp; input.files[0]) handleExcelUpload(input.files[0]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>exportSignBtn.addEventListener('click', exportSignLog);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>resetAllSignBtn.addEventListener('click', resetAllSigns);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>refreshLogBtn.addEventListener('click', () =&gt; renderAll());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>adminSearchInput.addEventListener('input', () =&gt; renderManageTable());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>loadLocalData();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>initTabs();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>bindEvents();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (students.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statsDisplay.innerHTML = '<span class="s2">📂</span> <span class="s1">暂无数据，请点击</span>“<span class="s1">数据管理</span>”<span class="s1">上传</span>Excel<span class="s1">表格</span>';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
