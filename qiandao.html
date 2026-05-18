@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>颁奖典礼电子签到系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            color: #4b5563;
+            margin-top: 8px;
+        }
+
+        .sign-area {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: flex-end;
+            margin-top: 12px;
+        }
+
+        .input-field {
+            flex: 3;
+            min-width: 200px;
+        }
+
+        .input-field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 48px;
+            transition: 0.2s;
+            background: white;
+        }
+
+        .input-field input:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42,82,152,0.2);
+        }
+
+        .btn {
+            border: none;
+            background: #1e3c72;
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 48px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background: #2a5298;
+        }
+        .btn-primary:hover {
+            background: #1e3c72;
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+        .btn-sm {
+            padding: 6px 16px;
+            font-size: 0.85rem;
+        }
+        .btn-danger {
+            background: #b91c1c;
+        }
+        .btn-danger:hover {
+            background: #991b1b;
+        }
+        .stats {
+            background: #eef2ff;
+            border-radius: 48px;
+            padding: 10px 20px;
+            display: inline-block;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+        .tab-btn.active {
+            color: #2a5298;
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #2a5298;
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eef2ff;
+        }
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .badge-warning {
+            background: #ffedd5;
+            color: #b45309;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 28px 24px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.2s ease;
+        }
+        .modal-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+        }
+        .info-row {
+            margin: 12px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #eef2ff;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .info-label {
+            width: 100px;
+            font-weight: 600;
+            color: #334155;
+        }
+        .info-value {
+            flex: 1;
+            color: #0f172a;
+            word-break: break-all;
+        }
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 1100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: fadeOut 2s forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0);}
+            70% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(-50%) translateY(10px); visibility: hidden;}
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .search-mini {
+            padding: 8px 12px;
+            border-radius: 32px;
+            border: 1px solid #cbd5e1;
+            width: 220px;
+        }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 12px; }
+        .mb-2 { margin-bottom: 12px; }
+        .text-success { color: #15803d; }
+        hr { margin: 12px 0; }
+        @media (max-width: 640px) {
+            .card { padding: 16px; }
+            .info-label { width: 80px; }
+        }
+    </style>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🏆 颁奖典礼 · 荣耀签到</h1>
+        <p>请输入学生姓名，核对信息后完成签到</p>
+    </div>
+
+    <div class="card sign-area">
+        <div class="input-group">
+            <div class="input-field">
+                <label>👩‍🎓 学生姓名</label>
+                <input type="text" id="studentNameInput" placeholder="例：张雅萱" autocomplete="off">
+            </div>
+            <div>
+                <button class="btn btn-primary" id="searchBtn">🔍 核对信息并签到</button>
+            </div>
+        </div>
+        <div class="flex-between" style="margin-top: 20px;">
+            <div class="stats" id="statsDisplay">📊 加载数据中...</div>
+            <div style="font-size: 0.85rem; color: #475569;">✨ 确认信息无误后点击签到</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="signLog">📋 签到记录</button>
+            <button class="tab-btn" data-tab="admin">⚙️ 数据管理</button>
+        </div>
+        <div class="tab-pane active-pane" id="signLogPane">
+            <div class="flex-between">
+                <h3>✅ 已签到名单 <span id="signedCountBadge">0</span></h3>
+                <button class="btn-outline btn-sm" id="refreshLogBtn">🔄 刷新</button>
+            </div>
+            <div class="table-wrapper" id="signLogTable">
+                <table>
+                    <thead>
+                        <tr><th>学生姓名</th><th>性别</th><th>年级</th><th>签到时间</th></tr>
+                    </thead>
+                    <tbody id="signLogBody">
+                        <tr><td colspan="4" class="text-center">暂无签到记录</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane" id="adminPane">
+            <div class="flex-between" style="margin-bottom: 16px;">
+                <div>
+                    <button class="btn-outline btn-sm" id="uploadExcelBtn">📂 上传Excel名单</button>
+                    <button class="btn-outline btn-sm" id="exportSignBtn">📎 导出签到记录</button>
+                    <button class="btn-outline btn-sm btn-danger" id="resetAllSignBtn">⚠️ 重置全部签到</button>
+                </div>
+                <input type="text" id="adminSearchInput" placeholder="🔍 搜索学生姓名..." class="search-mini">
+            </div>
+            <div class="table-wrapper">
+                <table id="studentManageTable">
+                    <thead>
+                        <tr><th>姓名</th><th>性别</th><th>年级</th><th>身份证号(脱敏)</th><th>签到状态</th><th>操作</th></tr>
+                    </thead>
+                    <tbody id="studentManageBody">
+                        <tr><td colspan="6" class="text-center">请先上传Excel或已有数据</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-2 text-center" style="font-size:0.8rem; color:#6c757d;">
+                💡 提示：支持 Excel 导入，必须包含列：[学生姓名、性别、年级、身份证号码]；同名学生将根据身份证辅助选择，避免错签。
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="checkModal" class="modal">
+    <div class="modal-card">
+        <h3>📝 核对学生信息</h3>
+        <div id="modalInfoContainer"></div>
+        <div class="modal-buttons">
+            <button class="btn-outline btn-sm" id="modalCancelBtn">取消</button>
+            <button class="btn btn-primary btn-sm" id="modalConfirmSignBtn">✅ 确认签到</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let students = [];
+    let signIns = {};
+    let nextId = 1;
+
+    const STORAGE_STUDENTS = "award_sign_students";
+    const STORAGE_SIGNS = "award_sign_records";
+
+    const studentNameInput = document.getElementById('studentNameInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const statsDisplay = document.getElementById('statsDisplay');
+    const signLogBody = document.getElementById('signLogBody');
+    const studentManageBody = document.getElementById('studentManageBody');
+    const signedCountBadge = document.getElementById('signedCountBadge');
+    const adminSearchInput = document.getElementById('adminSearchInput');
+    const uploadExcelBtn = document.getElementById('uploadExcelBtn');
+    const exportSignBtn = document.getElementById('exportSignBtn');
+    const resetAllSignBtn = document.getElementById('resetAllSignBtn');
+    const refreshLogBtn = document.getElementById('refreshLogBtn');
+
+    const modal = document.getElementById('checkModal');
+    const modalInfoContainer = document.getElementById('modalInfoContainer');
+    const modalCancelBtn = document.getElementById('modalCancelBtn');
+    const modalConfirmSignBtn = document.getElementById('modalConfirmSignBtn');
+    let currentSelectedStudent = null;
+
+    function showToast(msg, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.style.background = isError ? '#b91c1c' : '#1e3c72';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    function persistData() {
+        localStorage.setItem(STORAGE_STUDENTS, JSON.stringify(students));
+        localStorage.setItem(STORAGE_SIGNS, JSON.stringify(signIns));
+    }
+
+    function loadLocalData() {
+        const savedStudents = localStorage.getItem(STORAGE_STUDENTS);
+        const savedSigns = localStorage.getItem(STORAGE_SIGNS);
+        if (savedStudents) {
+            try {
+                students = JSON.parse(savedStudents);
+                if (!students.length) students = [];
+                if (students.length) nextId = Math.max(...students.map(s => s.id)) + 1;
+                else nextId = 1;
+            } catch(e) { students = []; }
+        } else {
+            students = [];
+        }
+        if (savedSigns) {
+            try { signIns = JSON.parse(savedSigns); } catch(e) { signIns = {}; }
+        } else {
+            signIns = {};
+        }
+        if (students.length === 0) {
+            statsDisplay.innerHTML = '📂 暂无数据，请先上传Excel表格';
+        } else {
+            statsDisplay.innerHTML = `🎯 总人数: ${students.length}  |  ✅ 已签到: ${getSignedCount()}`;
+        }
+        renderAll();
+    }
+
+    function getSignedCount() {
+        return Object.keys(signIns).length;
+    }
+
+    function renderAll() {
+        renderStatsAndBadge();
+        renderSignLog();
+        renderManageTable();
+        persistData();
+    }
+
+    function renderStatsAndBadge() {
+        const total = students.length;
+        const signed = getSignedCount();
+        statsDisplay.innerHTML = `🎯 总人数: ${total}  |  ✅ 已签到: ${signed}`;
+        signedCountBadge.innerText = signed;
+    }
+
+    function renderSignLog() {
+        if (!students.length) {
+            signLogBody.innerHTML = '<tr><td colspan="4" class="text-center">暂无学生数据，请先上传Excel</td></tr>';
+            return;
+        }
+        const signedEntries = Object.entries(signIns).map(([sid, ts]) => {
+            const student = students.find(s => s.id == sid);
+            return { student, timestamp: ts };
+        }).filter(item => item.student).sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+        
+        if (signedEntries.length === 0) {
+            signLogBody.innerHTML = '<tr><td colspan="4" class="text-center">暂无签到记录</td></tr>';
+            return;
+        }
+        let html = '';
+        for (const entry of signedEntries) {
+            const stu = entry.student;
+            const timeStr = new Date(entry.timestamp).toLocaleString('zh-CN');
+            html += `<tr>
+                        <td><strong>${escapeHtml(stu.name)}</strong></td>
+                        <td>${escapeHtml(stu.gender)}</td>
+                        <td>${escapeHtml(stu.grade)}</td>
+                        <td>${timeStr}</td>
+                      </tr>`;
+        }
+        signLogBody.innerHTML = html;
+    }
+
+    function renderManageTable() {
+        if (!students.length) {
+            studentManageBody.innerHTML = '<tr><td colspan="6" class="text-center">暂无数据，请先上传 Excel 文件</td></tr>';
+            return;
+        }
+        const keyword = adminSearchInput.value.trim().toLowerCase();
+        let filtered = students;
+        if (keyword) {
+            filtered = students.filter(s => s.name.toLowerCase().includes(keyword) || s.idNumber.includes(keyword));
+        }
+        if (filtered.length === 0) {
+            studentManageBody.innerHTML = '<tr><td colspan="6" class="text-center">未找到匹配学生</td></tr>';
+            return;
+        }
+        let html = '';
+        for (const stu of filtered) {
+            const isSigned = !!signIns[stu.id];
+            const idMask = stu.idNumber ? stu.idNumber.slice(0,6) + '********' + stu.idNumber.slice(-4) : '****';
+            html += `<tr>
+                        <td>${escapeHtml(stu.name)}</td>
+                        <td>${escapeHtml(stu.gender)}</td>
+                        <td>${escapeHtml(stu.grade)}</td>
+                        <td>${escapeHtml(idMask)}</td>
+                        <td>${isSigned ? '<span class="badge">✅ 已签到</span>' : '<span class="badge-warning">⏳ 未签到</span>'}</td>
+                        <td>
+                            ${!isSigned ? `<button class="btn-outline btn-sm" data-id="${stu.id}" data-action="sign">签到</button>` : `<button class="btn-outline btn-sm btn-danger" data-id="${stu.id}" data-action="cancel">撤销</button>`}
+                            <button class="btn-outline btn-sm" data-id="${stu.id}" data-action="edit">✏️ 编辑</button>
+                        </td>
+                      </tr>`;
+        }
+        studentManageBody.innerHTML = html;
+        document.querySelectorAll('#studentManageBody button').forEach(btn => {
+            btn.removeEventListener('click', handleManageClick);
+            btn.addEventListener('click', handleManageClick);
+        });
+    }
+
+    function handleManageClick(e) {
+        e.stopPropagation();
+        const btn = e.currentTarget;
+        const action = btn.getAttribute('data-action');
+        const studentId = parseInt(btn.getAttribute('data-id'));
+        const student = students.find(s => s.id === studentId);
+        if (!student) return;
+        if (action === 'sign') {
+            showCheckModalForStudent(student, true);
+        } else if (action === 'cancel') {
+            if (confirm(`确定撤销 ${student.name} 的签到记录吗？`)) {
+                delete signIns[student.id];
+                showToast(`已撤销 ${student.name} 签到`, false);
+                renderAll();
+            }
+        } else if (action === 'edit') {
+            editStudentInfo(student);
+        }
+    }
+
+    function editStudentInfo(student) {
+        const newName = prompt("编辑学生姓名", student.name);
+        if (newName === null) return;
+        const newGender = prompt("性别 (男/女)", student.gender);
+        if (newGender === null) return;
+        const newGrade = prompt("年级", student.grade);
+        if (newGrade === null) return;
+        const newIdNumber = prompt("身份证号码", student.idNumber);
+        if (newIdNumber === null) return;
+        student.name = newName.trim() || student.name;
+        student.gender = newGender.trim() || student.gender;
+        student.grade = newGrade.trim() || student.grade;
+        student.idNumber = newIdNumber.trim() || student.idNumber;
+        persistData();
+        renderAll();
+        showToast("学生信息已更新", false);
+    }
+
+    // 关键修改：核对弹窗中移除性别显示
+    function showCheckModalForStudent(student, fromAdmin = false) {
+        currentSelectedStudent = student;
+        const isSigned = !!signIns[student.id];
+        modalInfoContainer.innerHTML = `
+            <div class="info-row"><div class="info-label">学生姓名</div><div class="info-value">${escapeHtml(student.name)}</div></div>
+            <div class="info-row"><div class="info-label">年级</div><div class="info-value">${escapeHtml(student.grade)}</div></div>
+            <div class="info-row"><div class="info-label">身份证号码</div><div class="info-value">${escapeHtml(student.idNumber)}</div></div>
+            <hr>
+            <div class="info-row"><div class="info-label">签到状态</div><div class="info-value">${isSigned ? '<span class="badge">⛔ 已签到，不可重复签到</span>' : '<span class="badge" style="background:#e0f2fe;">✨ 未签到，确认后即可签到</span>'}</div></div>
+        `;
+        modalConfirmSignBtn.disabled = isSigned;
+        if (isSigned) {
+            modalConfirmSignBtn.style.opacity = "0.5";
+            modalConfirmSignBtn.style.cursor = "not-allowed";
+        } else {
+            modalConfirmSignBtn.style.opacity = "1";
+            modalConfirmSignBtn.style.cursor = "pointer";
+        }
+        modal.style.display = "flex";
+    }
+
+    function performSign(student) {
+        if (signIns[student.id]) {
+            showToast(`${student.name} 已经签到过了，请勿重复签到`, true);
+            modal.style.display = "none";
+            return false;
+        }
+        signIns[student.id] = new Date().toISOString();
+        showToast(`🎉 ${student.name} 签到成功！`, false);
+        renderAll();
+        modal.style.display = "none";
+        studentNameInput.value = "";
+        return true;
+    }
+
+    function handleNameSearch() {
+        const rawName = studentNameInput.value.trim();
+        if (!rawName) {
+            showToast("请输入学生姓名", true);
+            return;
+        }
+        if (students.length === 0) {
+            showToast("未加载学生数据，请先上传Excel名单", true);
+            return;
+        }
+        const matched = students.filter(s => s.name === rawName);
+        if (matched.length === 0) {
+            showToast(`未找到学生“${rawName}”，请检查姓名或联系工作人员`, true);
+            return;
+        }
+        if (matched.length === 1) {
+            showCheckModalForStudent(matched[0], false);
+        } else {
+            let selectionHtml = `<div style="margin-bottom:12px;"><strong>找到多个同名“${rawName}”，请选择具体学生：</strong></div>`;
+            matched.forEach((stu, idx) => {
+                const idMask = stu.idNumber ? stu.idNumber.slice(-6) : '无';
+                selectionHtml += `<div style="padding:8px; border-bottom:1px solid #eef2ff; cursor:pointer; background:#f9f9ff; margin:5px 0;" onclick="window.selectSpecificStudent(${stu.id})">
+                                    🧑 ${escapeHtml(stu.name)} | ${escapeHtml(stu.gender)} | ${escapeHtml(stu.grade)} | 身份证尾号: ${idMask}
+                                   </div>`;
+            });
+            modalInfoContainer.innerHTML = selectionHtml;
+            modalConfirmSignBtn.style.display = "none";
+            modalCancelBtn.innerText = "关闭";
+            modal.style.display = "flex";
+            window.selectSpecificStudent = (sid) => {
+                const selected = students.find(s => s.id === sid);
+                if (selected) {
+                    modalConfirmSignBtn.style.display = "flex";
+                    modalCancelBtn.innerText = "取消";
+                    showCheckModalForStudent(selected, false);
+                    window.selectSpecificStudent = null;
+                }
+            };
+            const closeHandler = () => {
+                modalConfirmSignBtn.style.display = "flex";
+                modalCancelBtn.innerText = "取消";
+                modal.style.display = "none";
+                modalCancelBtn.removeEventListener('click', closeHandler);
+                window.selectSpecificStudent = null;
+            };
+            modalCancelBtn.removeEventListener('click', closeHandler);
+            modalCancelBtn.addEventListener('click', closeHandler);
+        }
+    }
+
+    function handleExcelUpload(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet);
+            if (!rows || rows.length === 0) {
+                showToast("Excel 无数据", true);
+                return;
+            }
+            const newStudents = [];
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                let name = row['学生姓名'] || row['姓名'] || row['name'] || row['Name'];
+                let gender = row['性别'] || row['gender'] || '';
+                let grade = row['年级'] || row['grade'] || '';
+                let idNumber = row['身份证号码'] || row['身份证号'] || row['idNumber'] || row['ID'] || '';
+                if (!name) {
+                    console.warn(`第${i+2}行缺少学生姓名，跳过`);
+                    continue;
+                }
+                name = String(name).trim();
+                gender = String(gender || '').trim();
+                grade = String(grade || '').trim();
+                idNumber = String(idNumber || '').trim();
+                newStudents.push({
+                    id: nextId++,
+                    name: name,
+                    gender: gender,
+                    grade: grade,
+                    idNumber: idNumber,
+                });
+            }
+            if (newStudents.length === 0) {
+                showToast("有效学生数为0，请确保列名包含: 学生姓名/姓名 等", true);
+                return;
+            }
+            students = newStudents;
+            signIns = {};
+            persistData();
+            renderAll();
+            showToast(`成功导入 ${students.length} 位学生`, false);
+        };
+        reader.readAsArrayBuffer(file);
+    }
+
+    function exportSignLog() {
+        if (!students.length) {
+            showToast("无学生数据", true);
+            return;
+        }
+        const signedList = Object.entries(signIns).map(([sid, ts]) => {
+            const stu = students.find(s => s.id == sid);
+            if (!stu) return null;
+            return {
+                '学生姓名': stu.name,
+                '性别': stu.gender,
+                '年级': stu.grade,
+                '身份证号码': stu.idNumber,
+                '签到时间': new Date(ts).toLocaleString('zh-CN')
+            };
+        }).filter(v => v);
+        if (signedList.length === 0) {
+            showToast("暂无签到记录", true);
+            return;
+        }
+        const ws = XLSX.utils.json_to_sheet(signedList);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "签到记录");
+        XLSX.writeFile(wb, `签到记录_${new Date().toISOString().slice(0,19)}.xlsx`);
+        showToast("导出成功", false);
+    }
+
+    function resetAllSigns() {
+        if (confirm("⚠️ 警告：重置所有签到记录，所有学生将变为未签到状态。确定吗？")) {
+            signIns = {};
+            renderAll();
+            showToast("所有签到记录已重置", false);
+        }
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function initTabs() {
+        const btns = document.querySelectorAll('.tab-btn');
+        const panes = document.querySelectorAll('.tab-pane');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                panes.forEach(pane => pane.classList.remove('active-pane'));
+                if (tabId === 'signLog') document.getElementById('signLogPane').classList.add('active-pane');
+                if (tabId === 'admin') document.getElementById('adminPane').classList.add('active-pane');
+            });
+        });
+    }
+
+    function bindEvents() {
+        searchBtn.addEventListener('click', handleNameSearch);
+        studentNameInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleNameSearch(); });
+        modalCancelBtn.addEventListener('click', () => { modal.style.display = "none"; });
+        modalConfirmSignBtn.addEventListener('click', () => {
+            if (currentSelectedStudent && !signIns[currentSelectedStudent.id]) {
+                performSign(currentSelectedStudent);
+            } else if (currentSelectedStudent && signIns[currentSelectedStudent.id]) {
+                showToast("该学生已完成签到，请勿重复操作", true);
+                modal.style.display = "none";
+            } else {
+                modal.style.display = "none";
+            }
+        });
+        uploadExcelBtn.addEventListener('click', () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.xlsx, .xls, .csv';
+            input.onchange = (e) => {
+                if (input.files && input.files[0]) handleExcelUpload(input.files[0]);
+            };
+            input.click();
+        });
+        exportSignBtn.addEventListener('click', exportSignLog);
+        resetAllSignBtn.addEventListener('click', resetAllSigns);
+        refreshLogBtn.addEventListener('click', () => renderAll());
+        adminSearchInput.addEventListener('input', () => renderManageTable());
+    }
+
+    loadLocalData();
+    initTabs();
+    bindEvents();
+    if (students.length === 0) {
+        statsDisplay.innerHTML = '📂 暂无数据，请点击“数据管理”上传Excel表格';
+    }
+</script>
+</body>
+</html>
